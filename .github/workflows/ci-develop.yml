@@ -192,6 +192,17 @@ jobs:
           severity: 'HIGH,CRITICAL'
           exit-code: '0'
 
+      - name: Generar SBOM CycloneDX (Trivy)
+        uses: aquasecurity/trivy-action@v0.36.0
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          image-ref: ${{ steps.tags.outputs.scan_ref }}
+          format: 'cyclonedx'
+          output: 'trivy-report.sbom.cdx.json'
+          exit-code: '0'
+
       - name: Subir reporte Trivy como artifact
         uses: actions/upload-artifact@v4
         with:
