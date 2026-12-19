@@ -1,0 +1,6 @@
+# Excepciones justificadas temporalmente en Spring Framework 6.2.x
+# La correccion oficial requiere migracion mayor a Spring Framework 7.0.9 (breaking change).
+# El servicio corre aislado en red interna (ClusterIP + NetworkPolicy) sin vistas XSLT ni SSE publicos.
+CVE-2026-47884
+CVE-2026-47890
+CVE-2026-47892
